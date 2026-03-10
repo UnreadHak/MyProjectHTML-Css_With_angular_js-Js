@@ -1,0 +1,1150 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Dangrek&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dangrek&family=Fasthand&display=swap');
+
+:root{
+  --orange: #ff7800;
+  --black: #130f40;
+  --light-color: #666;
+  --box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, 1);
+  --border: .2rem solid rgba(0, 0, 0, .1);
+  --outline: .1rem solid rgba(0, 0, 0, .1);
+  --outline-hover: .2rem solid var(--black);
+}
+
+* {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  outline: none; border: none;
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: all .2s linear;
+}
+
+html{
+  font-size: 62.5%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+body{
+  background: #eee;
+  padding-top: 9rem;
+}
+
+section {
+    padding: 2rem;
+}
+
+/* =========================== start header ======================== */
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9%;
+  background: #fff;
+  box-shadow: var(--box-shadow);
+}
+
+.navbar .logo {
+  font-size: 2.5rem;
+  font-weight: bolder;
+  color: var(--black);
+}
+
+.navbar .logo i {
+  color: var(--orange);
+}
+
+#menu-btn {
+    display: none;
+}
+
+.navbar .navHeader a {
+  font-family: "Dangrek", sans-serif;
+  font-size: 1.7rem;
+  margin: 0 1rem;
+  color: var(--black);
+}
+
+.navbar .navHeader a:hover {
+  color: var(--orange);
+}
+
+.navbar .icons{
+  display: flex;
+  gap: 10px;
+}
+
+.navbar .icons div {
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  height: 4.5rem;
+  width: 4.5rem;
+  border-radius: .5rem;
+  background: #eee;
+  color:var(--black);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.navbar .icons div:hover {
+    background: var(--orange);
+    color: #fff;
+}
+
+.navbar .search-form {
+    position: absolute;
+    top: 110%; right: -110%;
+    width: 50rem;
+    height: 5rem;
+    background: #fff;
+    border-radius: .5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--box-shadow);
+}
+
+.navbar .search-form.active {
+    right: 2rem;
+    transition: .2s linear;
+}
+
+.navbar .search-form input {
+    height: 100%;
+    width: 100%;
+    background: none;
+    text-transform: none;
+    font-size: 1.6rem;
+    color: var(--black);
+    padding: 0 1.5rem;
+}
+
+.navbar .search-form label {
+    font-size: 2.2rem;
+    padding-right: 1.5rem;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.navbar .search-form label:hover {
+    color: var(--orange);
+}
+
+.navbar .shopping-card {
+    position: absolute;
+    top: 110%; right: -110%;
+    padding: 1rem;
+    border-radius: .5rem;
+    box-shadow: var(--box-shadow);
+    width: 30rem;
+    background: #fff;
+}
+
+.navbar .shopping-card.active {
+    right: 2rem;
+    transition: .2s linear;
+}
+
+.navbar .shopping-card .box-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    position: relative;
+}
+
+.navbar .shopping-card .box-head img{
+    height: 10rem;
+}
+
+.navbar .shopping-card .box-head .fa-trash {
+    font-size: 2rem;
+    position: absolute;
+    right: 1rem;
+    cursor: pointer;
+    color: var(--light-color);
+    top: 50%; right: 2rem;
+    cursor: pointer;
+    color: var(--light-color);
+    transform: translateY(-50%);
+}
+
+.navbar .shopping-card .box-head .fa-trash:hover {
+    color: var(--orange);
+}
+
+.navbar .shopping-card .box-head .content-card h3 {
+    color: var(--black);
+    font-size: 1.7rem;
+    padding-bottom: 1rem;
+}
+
+.navbar .shopping-card .box-head .content-card span {
+    color: var(--light-color);
+    font-size: 1.6rem;
+}
+
+.navbar .shopping-card .box-head .content-card .quantity {
+    padding-left: 1rem;
+}
+
+.navbar .shopping-card .box-total {
+    font-size: 2.5rem;
+    padding: 1rem 0;
+    text-align: center;
+    color: var(--black);
+}
+
+.navbar .shopping-card .btn_save {
+    display: block;
+    text-align: center;
+    margin: 1rem;
+}
+
+.heading {
+    font-family: "Fasthand", cursive;
+    text-align: center;
+    padding: 2rem 0;
+    padding-bottom: 3rem;
+    font-size: 2.2rem;
+    color: var(--black);
+}
+
+.heading span {
+    font-family: "Dangrek", sans-serif;
+    background: var(--orange);
+    color: #fff;
+    display: inline-block;
+    padding: .6rem 3rem;
+    clip-path: polygon(100% 0, 98% 50%, 100% 99%, 0% 100%, 7% 50%, 0% 0%);
+}
+
+.home-content {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    background: url(../images/back2.jpg);
+    background-position: center;
+    background-size: cover;
+    margin-top: -8px;
+    padding-top: 17rem;
+    padding-bottom: 15rem;
+}
+
+.home-content .home_content {
+    text-align: center;
+    width: 60rem;
+}
+
+.btn_save {
+    margin-top: 1rem;
+    display: inline-block;
+    padding: .5rem 2.5rem;
+    font-size: 1.7rem;
+    border-radius: .5rem;
+    border: .2rem solid var(--black);
+    color: var(--black);
+    cursor: pointer;
+    background: none;
+}
+
+.btn_save:hover {
+    background: var(--orange);
+    color: #fff;
+}
+
+
+.home-content .home_content h3 {
+    font-family: "Fasthand", cursive;
+    color: var(--black);
+    font-size: 3rem;
+}
+
+.home-content .home_content h3 span {
+    font-family: "Dangrek", sans-serif;
+    color: var(--orange);
+}
+
+.home-content .home_content a{
+    font-family: "Dangrek", sans-serif;
+}
+
+.home-content .home_content p {
+    font-family: "Kantumruy Pro", sans-serif;
+    color: var(--black);
+    font-size: 1.7rem;
+    padding: 1rem 0;
+    line-height: 1.8;
+}
+
+/*============================ end header ========================*/
+ /*=========================== start home page ========================*/
+
+.feature {
+  background-color: #eaf7ee;   
+}
+
+.feature .box-contianer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 1.5rem;
+}
+
+.feature .box-contianer .box {
+    margin-top: 10px;
+    padding: 3rem 2rem;
+    background: #fff;
+    outline: var(--outline);
+    outline-offset: -1rem;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+}
+
+.feature .box-contianer .box:hover {
+    outline: var(--outline-hover);
+    outline-offset: 0rem;
+}
+
+.feature .box-contianer .box img {
+    margin: 1rem 0rem;
+    height: 20rem;
+}
+
+.feature .box-contianer .box h3 {
+    font-family: "Dangrek", sans-serif;
+    font-size: 2.5rem;
+    line-height: 1.8;
+    color: var(--black);
+}
+
+.feature .box-contianer .box p {
+    font-family: "Fasthand", cursive;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: var(--light-color);
+    padding: 1rem 0;
+}
+.feature .box-contianer .box a {
+    font-family: "Kantumruy Pro", sans-serif;
+}
+
+.home_footer{
+    background: var(--light-color);
+    color: #fff;
+    padding: 15px 40px;
+}
+
+.main-footer{
+    display: flex;
+    align-items: center;
+}
+
+.main-footer p:first-child{
+    margin-right: 20px;
+    font-size: 16px;
+}
+
+.main-footer i{
+    margin-right: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-footer i:hover{
+    color: var(--orange);
+}
+
+.main-footer p:last-child{
+    margin-left: auto;
+    font-size: 16px;
+}
+
+/* ================end homepage============== */
+/* ================================ product page =============================== */
+
+.card-product {
+    border-radius: 20px;
+    text-align: center;
+    justify-content: center;
+    background: url(../images/back4.jpg);
+    background-position: center;
+    background-size: cover;
+    margin-top: -8px;
+    padding-top: 10rem;
+    padding-bottom: 10rem;
+}
+
+.card-product h1 {
+    font-family: "Kantumruy Pro", sans-serif;
+    font-size: 32px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.under-card .product-slider{
+    padding: 5rem;
+}
+
+.product-slider .swiper-slide{
+    display: flex;
+    justify-content: center;
+}
+
+.product-slider .box{
+    background: #fff;
+    margin-top: -50px;
+    border-radius: .5rem;
+    text-align: center;
+    padding: 2rem 3rem;
+    outline: var(--outline);
+    outline-offset: -1rem;
+    box-shadow: var(--box-shadow);
+    transition: .2s linear;
+    width: 30rem;
+}
+
+.product-slider .box:hover{
+    outline-offset: 0;
+}
+
+.product-slider .box img{
+    height: 20rem;
+    object-fit: contain;
+}
+
+.product-slider .box h3{
+    font-family: "Fasthand", cursive;
+    font-size: 2.5rem;
+    color: var(--black);
+}
+
+.product-slider .box div {
+    font-family: "Kantumruy Pro", sans-serif;
+}   
+
+.product-slider .box .price{
+    font-size: 2rem;
+    color: var(--black);
+    padding: .5rem 0;
+}
+
+.product-slider .box .star i{
+    font-size: 1.7rem;
+    color: var(--orange);
+    padding: .5rem 0;
+}
+
+.product-slider .box .btn_save{
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .8rem 2rem;
+    border: .2rem solid var(--black);
+    color: var(--black);
+    font-size: 1.7rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    background: none;
+}
+
+.product-slider .box .btn_save:hover{
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+}
+
+.product-slider .box a {
+    font-family: "Kantumruy Pro", sans-serif;
+}
+
+/*============================== second product ===========================*/
+
+.description-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.discription {
+    flex: 2;
+    height: 200px;
+    border-radius: 22px;
+    padding: 40px;
+    background: url(../images/back3.jpg);
+    background-position: center;
+    background-size: cover;
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+.discriptions {
+    flex: 2;
+    height: 200px;
+    border-radius: 22px;
+    padding: 40px;
+    background: url(../images/back6.jpg);
+    background-position: center;
+    background-size: cover;
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+.discription h1 {
+    font-size: 32px;
+    margin-left: -20px;
+    font-family: "Kantumruy Pro", sans-serif;
+    line-height: 1.4;
+}
+
+.discriptions h1 {
+    font-size: 32px;
+    margin-left: 140px;
+    font-family: "Kantumruy Pro", sans-serif;
+    line-height: 1.4;
+}
+
+.description-row {
+    grid-column: span 4;
+}
+
+/* ================================ end product page =============================== */
+/*=================detial-box1================*/
+
+.detail-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.detail-card{
+  width: 320px;
+  background: linear-gradient(135deg,#1f2937,#111827);
+  border-radius: 24px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  animation: scaleUp 0.3s ease;
+}
+
+.detail-card img{
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.detail-card h2{
+  font-family: "Kantumruy Pro", sans-serif;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.detail-card p{
+  font-family: "Kantumruy Pro", sans-serif;
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 15px;
+}
+
+.detail-price{
+  background: #22c55e;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.detail-card button{
+  border: none;
+  font-family: "Kantumruy Pro", sans-serif;
+  background: #ef4444;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.detail-card button:hover{
+  background: #dc2626;
+}
+
+/*===========================detial-bx2==================*/
+
+.order-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease;
+}
+
+.order-card{
+  width: 380px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  animation: slideUp 0.3s ease;
+}
+
+.order-card h2{
+  font-family: "Kantumruy Pro", sans-serif;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.input-group{
+  margin-bottom: 12px;
+}
+
+.input-group label{
+  font-family: "Kantumruy Pro", sans-serif;
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.input-group input,
+.input-group textarea{
+  width: 100%;
+  font-family: "Kantumruy Pro", sans-serif;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+}
+
+.input-group textarea{
+  font-family: "Kantumruy Pro", sans-serif;
+  resize: none;
+  height: 70px;
+}
+
+.order-product{
+  display: flex;
+  gap: 10px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 12px 0;
+}
+
+.order-product img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.order-product h3{
+  font-family: "Kantumruy Pro", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #111827;
+}
+
+.order-product p{
+  font-family: "Kantumruy Pro", sans-serif;
+  font-size: 14px;
+  margin: 0;
+  color: #16a34a; /* green price */
+  font-weight: 500;
+}
+
+
+.order-actions{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.order-actions button{
+  font-family: "Kantumruy Pro", sans-serif;
+  flex: 1;
+  border: none;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.order-actions .cancel{
+  background: #e5e7eb;
+}
+
+.order-actions .confirm{
+  background: #22c55e;
+  color: #fff;
+}
+
+/*================= detail-box3 ===================*/
+
+.myQR-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease;
+}
+
+.QR_card {
+  width: 320px;
+  background: linear-gradient(135deg,#1f2937,#111827);
+  border-radius: 24px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  animation: scaleUp 0.3s ease;
+}
+
+.card-scan img{
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.bitQr {
+  border: none;
+  font-family: "Kantumruy Pro", sans-serif;
+  background: #ef4444;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/*==============end product page =================*/
+/*===================start servicepage==================*/
+
+.service-header {
+    width: 100%;
+    background-color: #eaf7ee;
+}
+
+.service-home {
+    padding: 60px 20px;
+    margin-top: -40px;
+    text-align: center;
+}
+
+.service-home .trial h3 {
+  max-width: 900px;
+  font-family: "Kantumruy Pro", sans-serif;
+  margin: auto;
+  font-size: 18px;
+  font-weight: 500;
+  color: #2f5d3a;
+}
+
+.service {
+    padding: 60px 8%;
+}
+
+.service-box {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.service-box h1 {
+    font-size: 36px;
+    font-family: "Kantumruy Pro", sans-serif;
+    font-weight: 600;
+    color: #1f3d2b;
+    position: relative;
+}
+
+.service-box h1::after {
+    content: "";
+    font-family: "Kantumruy Pro", sans-serif;
+    width: 90px;
+    height: 4px;
+    background-color: #2ecc71;
+    display: block;
+    margin: 12px auto 0;
+    border-radius: 20px;
+}
+
+.service-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.service-card .card {
+    background-color: #ffffff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.service-card .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.service-card .card h3 {
+    font-size: 22px;
+    font-family: "Kantumruy Pro", sans-serif;
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.service-card .card p {
+    font-size: 15px;
+    font-family: "Kantumruy Pro", sans-serif;
+    color: #555;
+}
+
+/*======================= footer menu =================================*/
+
+.footer {
+    background-color: #1f3d2b;
+    padding: 50px 20px;
+    margin-top: 60px;
+}
+
+.footer-contact {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.footer-contact h3 {
+    font-size: 24px;
+    font-family: "Kantumruy Pro", sans-serif;
+    color: #2ecc71;
+    margin-bottom: 15px;
+}
+
+.footer-contact p {
+    font-size: 15px;
+    font-family: "Kantumruy Pro", sans-serif;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+}
+
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin: 0 10px;
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+    transform: scale(1.25);
+}
+
+/*======================= end footer ======================*/
+/*======================== end service page ================*/
+/*==========Login Page Detail============*/
+
+.navbar .login-form {
+    position: absolute;
+    top: 110%;
+    right: -110%;
+    width: 30rem;
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    text-align: center;
+}
+
+.navbar .login-form.active {
+    right: 2rem;
+    transition: .2s linear;
+}
+
+.navbar .login-form h3 {
+    font-size: 20px;
+    color: var(--orange);
+}
+
+.form-box {
+  width: 100%;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+}
+
+.title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.input-group{
+    margin-bottom:18px;
+    text-align: left;
+}
+
+.input-group label{
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #555;
+    text-align: left;
+}
+
+.input-group input{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus{
+    border-color: #5f9cff;
+    box-shadow:0 0 5px rgba(95,156,255,0.3);
+}
+
+.switch {
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.switch a{
+    color: var(--black);
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.switch a:hover{
+    color: var(--orange);
+    text-decoration:underline;
+}
+
+/*========================= contact page =========================*/
+
+.under-card .contact-slider{
+    padding: 5rem;
+}
+
+.contact-slider .swiper-slide{
+    display: flex;
+    justify-content: center;
+}
+
+.contact-slider .box{
+    background: #fff;
+    border-radius: .5rem;
+    text-align: center;
+    padding: 3rem 2rem;
+    outline: var(--outline);
+    outline-offset: -1rem;
+    box-shadow: var(--box-shadow);
+    transition: .2s linear;
+    width: 30rem;
+}
+
+.contact-slider .box:hover{
+    outline-offset: 0;
+}
+
+.contact-slider .box img{
+    height: 20rem;
+    object-fit: contain;
+}
+
+.contact-slider .box h3{
+    font-size: 2.5rem;
+    color: var(--black);
+}
+
+.contact-slider .box .price{
+    font-size: 2rem;
+    color: var(--black);
+    padding: .5rem 0;
+}
+
+.contact-slider .box .star i{
+    font-size: 1.7rem;
+    color: var(--orange);
+    padding: .5rem 0;
+}
+
+.contact-slider .box .btn_save{
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .8rem 2rem;
+    border: .2rem solid var(--black);
+    color: var(--black);
+    font-size: 1.7rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    background: none;
+}
+
+.contact-slider .box .btn_save:hover{
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+}
+
+/*========================= end contact page =========================*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:1200px){
+
+    .navbar{
+        padding:0 5%;
+    }
+
+}
+
+@media (max-width:991px){
+
+    html{
+        font-size:55%;
+    }
+
+    .Products{
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    #menu-btn {
+        display: inline-block;
+    }
+
+    .navbar{
+        justify-content:space-between;
+    }
+
+    .navbar .logo{
+        font-size:2rem;
+    }
+
+    .navbar .icons{
+        display:flex;
+        align-items:center;
+        gap:6px;
+    }
+
+    .navbar .icons div{
+        height:3.8rem;
+        width:3.8rem;
+        font-size:1.6rem;
+    }
+
+    .navbar .navHeader {
+        position: absolute;
+        top: 110%; right: -110%;
+        width: 30rem;
+        box-shadow: var(--box-shadow);
+        border-radius: .5rem;
+        background: #fff;
+    }
+
+    .navbar .navHeader.active {
+        right: 4rem;
+        transition: .2s linear;
+    }
+
+    .navbar .search-form {
+        width: 90%;
+    }
+
+    .navbar .navHeader a {
+        font-size: 2rem;
+        margin: 2rem 2.5rem;
+        display: block;
+    }
+
+}
+
+@media (max-width: 450px) {
+    html {
+        font-size: 50%;
+    }
+}
